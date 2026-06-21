@@ -175,21 +175,9 @@ public with sharing class di_BindingParam {
                     if ( res.dateValue     != null && res.dateValues.isEmpty() )     { res.dateValues.add( res.dateValue ); }
                     if ( res.dateTimeValue != null && res.dateTimeValues.isEmpty() ) { res.dateTimeValues.add( res.dateTimeValue ); }
 
-                } else {
-
-                    System.debug( LoggingLevel.WARN, 'BindingParam.parameters.get("' + req + '") is null' );
-
                 }
-
-            } else {
-
-                System.debug( LoggingLevel.WARN, 'BindingParam.parameters is null' );
-
             }
-
-            System.debug( 'paramName=' + req );
-            System.debug( res );
-
+            // A missing parameters map or absent parameter key intentionally yields an empty Response (tolerant by design, not an error).
             responses.add( res );
 
         }
