@@ -58,7 +58,7 @@
                         componentAttrs[injectAttr.get('v.name')] = injectAttr.get('v.value');
                     }
                 } else {
-                    console.log("Binding type " + bindingInfo.BindingTypeAsString + ' not supported');
+                    console.warn("Binding type " + bindingInfo.BindingTypeAsString + ' not supported'); // NOPMD
                     return;
                 }
                 
@@ -74,26 +74,25 @@
                             cmp.set("v.body", body);
                         }
                         else if (status === "INCOMPLETE") {
-                            console.log("No response from server or client is offline.")
-                            // Show offline error
+                            console.warn("No response from server or client is offline."); // NOPMD
                         }
                         else if (status === "ERROR") {
-                            console.log("Error: " + errorMessage);
-                            // Show error message
+                            console.error("Error creating injected component: " + errorMessage); // NOPMD
                         }
                     }
                 );
             }
             else if (state === "INCOMPLETE") {
+                console.warn("No response from server or client is offline."); // NOPMD
             }
             else if (state === "ERROR") {
                 var errors = response.getError();
                 if (errors) {
                     if (errors[0] && errors[0].message) {
-                        console.log("Error message: " + errors[0].message);
+                        console.error("Error retrieving binding: " + errors[0].message); // NOPMD
                     }
                 } else {
-                    console.log("Unknown error");
+                    console.error("Unknown error retrieving binding."); // NOPMD
                 }
             }
         });

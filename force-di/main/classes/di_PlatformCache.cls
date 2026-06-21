@@ -22,7 +22,7 @@ public with sharing class di_PlatformCache
     //  Constructors
     //////////////////////////////////////////////////////////////////////////////////////////////
     // singleton
-    private di_PlatformCache() 
+    private di_PlatformCache()
     {
     }
 
@@ -39,7 +39,6 @@ public with sharing class di_PlatformCache
         return instance;
     }
 
-
     public static Boolean isStoringBindingInPlatformCache()
     {
         return getConfig().UsePlatformCacheToStoreBindings__c == null ? false : ( getConfig().UsePlatformCacheToStoreBindings__c && getPartition() != null );
@@ -49,16 +48,16 @@ public with sharing class di_PlatformCache
     {
         if ( cacheKeyIndexMap.isEmpty() )
         {
-            try 
+            try
             {
                 // if there IS NO Partition created; let's not FAIL
                 Cache.OrgPartition orgPartition = getPartition();
-                if ( orgPartition != null ) 
+                if ( orgPartition != null )
                 {
                     cacheKeyIndexMap = (Map<String, Map<Schema.SObjectType, Set<String> > >) orgPartition.get( getKeyIndexName() );
                 }
             }
-            catch (Cache.Org.OrgCacheException ex) 
+            catch (Cache.Org.OrgCacheException ex)
             {
                 // this indicates a potentially corrupt cache, so clear the map and let it rebuild
                 cacheKeyIndexMap = null;
@@ -80,32 +79,32 @@ public with sharing class di_PlatformCache
         {
             // if there IS NO Partition created; let's not FAIL
             Cache.OrgPartition orgPartition = getPartition();
-            if ( orgPartition != null ) 
+            if ( orgPartition != null )
             {
                 String theKeyName = getKeyName(binding);
-                
+
                 // add the binding to the platform cache directly
                 List<di_Binding> workingBindings = new List<di_Binding>();
 
-                // the binding may be a group of bindings.  
-                //  if there are bindings already cached on this key... 
+                // the binding may be a group of bindings.
+                //  if there are bindings already cached on this key...
                 if ( orgPartition.contains(theKeyName) )
                 {
-                    // ... then retrieve those bindings first 
+                    // ... then retrieve those bindings first
                     workingBindings.addAll((List<di_Binding>) orgPartition.get(theKeyName));
                 }
                 // ... add the new binding to the working group.
                 workingBindings.add( binding );
                 log('Adding binding for hash => ' + theKeyName + ' && developerName => ' + binding.developerName + ' && object => ' + binding.bindingObject);
                 // ... then put the working list back in cache on this key
-                try 
+                try
                 {
-                    orgPartition.put(theKeyName, workingBindings, getPartitionTTL(), Cache.Visibility.ALL, false);    
+                    orgPartition.put(theKeyName, workingBindings, getPartitionTTL(), Cache.Visibility.ALL, false);
                 }
                 catch (cache.Org.OrgCacheException oce)
                 {
-                    // there are some objects that cannot be serialized and thus cannot be stored in cache.  
-                    //  in those situations, we simply bypass storing that object. 
+                    // there are some objects that cannot be serialized and thus cannot be stored in cache.
+                    //  in those situations, we simply bypass storing that object.
                     log( oce );
                 }
 
@@ -155,18 +154,18 @@ public with sharing class di_PlatformCache
 
         Set<String> keys = getPartitionKeys();
 
-        if ( keys != null ) 
+        if ( keys != null )
         {
             String partitionKey = getPartitionName();
             Cache.OrgPartition partition = getPartition();
             // clear current bindings
-            for (String key : partition.getKeys() ) 
+            for (String key : partition.getKeys() )
             {
-                try 
+                try
                 {
                     partition.remove(key);
-                } 
-                catch (Exception ex) 
+                }
+                catch (Exception ex)
                 {
                     log('XX]> Unable to remove Platform Cache partition [' + partitionKey + '] key [' + key + ']');
                 }
@@ -178,11 +177,11 @@ public with sharing class di_PlatformCache
      * getPartitionKeys get partition keys
      * @return   return Set<String> partition keys
      */
-    public static Set<String> getPartitionKeys() 
+    public static Set<String> getPartitionKeys()
     {
         Set<String> keys = null;
         Cache.OrgPartition partition = getPartition();
-        if ( partition != null ) 
+        if ( partition != null )
         {
             // get partition keys
             keys = partition.getKeys();
@@ -229,11 +228,11 @@ public with sharing class di_PlatformCache
     private static Cache.OrgPartition getPartition()
     {
         Cache.OrgPartition result = null;
-        try 
+        try
         {
             result = Cache.Org.getPartition( getPartitionName() );
         }
-        catch (Exception excp) 
+        catch (Exception excp)
         {
             log('ERROR: Is there Cache? Is the Cache Partition enabled : Exception:' + excp);
         }
@@ -245,7 +244,7 @@ public with sharing class di_PlatformCache
     {
         // if there IS NO Partition created; let's not FAIL
         Cache.OrgPartition orgPartition = getPartition();
-        if ( orgPartition != null ) 
+        if ( orgPartition != null )
         {
             orgPartition.put( getKeyIndexName(), this.cacheKeyIndexMap, getPartitionTTL(), Cache.Visibility.ALL, false);
 
@@ -281,9 +280,9 @@ public with sharing class di_PlatformCache
 
         // put generated hash into a map on first pass, so that we do not perform hashcode() operation more than once per "key"
         // hashcode() is a more expensive operation than map.get()
-        if (generatedKeyNames.containsKey(key)) 
-        { 
-            return generatedKeyNames.get(key); 
+        if (generatedKeyNames.containsKey(key))
+        {
+            return generatedKeyNames.get(key);
         }
 
         String hash = String.valueOf( Math.abs( ( key ).hashcode() ) );
@@ -297,7 +296,7 @@ public with sharing class di_PlatformCache
     {
         return constructKeyName( bindingSObjectType, developerName);
     }
-    
+
     @TestVisible
     private String getKeyName( di_Binding binding )
     {
@@ -317,7 +316,8 @@ public with sharing class di_PlatformCache
     @TestVisible
     private static Boolean log(Exception excp)
     {
-        Boolean before = DEBUGGING, result;
+        Boolean before = DEBUGGING;
+        Boolean result;
         // always show exceptions
         DEBUGGING = true;
         result = log('Exception: ' + excp.getMessage());
@@ -334,9 +334,9 @@ public with sharing class di_PlatformCache
     private static Boolean log(String message)
     {
         Boolean doLog = DEBUGGING && string.isNotBlank(message);
-        if ( doLog ) 
+        if ( doLog )
         {
-            system.debug('+++ di_PlatformCache.message: ' + message);
+            System.debug(LoggingLevel.DEBUG, '+++ di_PlatformCache.message: ' + message);
         }
         return doLog;
     }

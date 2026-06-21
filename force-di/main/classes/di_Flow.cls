@@ -30,9 +30,9 @@
 public class di_Flow {
 
     private Flow.Interview flow = null;
-    @testVisible
+    @TestVisible
     private Set<String> outputVarsNames;
-    @testVisible
+    @TestVisible
     private Set<String> outputVarsNamesRequired;
 
     public di_Flow(Flow.Interview flow) {
