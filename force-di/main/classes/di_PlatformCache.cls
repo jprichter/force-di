@@ -336,7 +336,7 @@ public with sharing class di_PlatformCache
         Boolean doLog = DEBUGGING && string.isNotBlank(message);
         if ( doLog ) 
         {
-            system.debug('+++ di_PlatformCache.message: ' + message);
+            System.debug(LoggingLevel.DEBUG, '+++ di_PlatformCache.message: ' + message);
         }
         return doLog;
     }

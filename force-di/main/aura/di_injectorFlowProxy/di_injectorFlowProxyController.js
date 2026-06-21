@@ -55,15 +55,11 @@
                 newFlowCmp.startFlow( flowName, flowInputVariables );
 
             })).catch( $A.getCallback( function( err ) {
-
-                console.error( 'Error creating flow component', err );
-
+                console.error( 'Error creating flow component', err ); // NOPMD
             }));
 
         } else {
-
-            console.error( '"flowName" attribute required' );
-
+            console.error( '"flowName" attribute required' ); // NOPMD
         }
 
     },

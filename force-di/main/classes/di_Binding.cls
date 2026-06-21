@@ -204,8 +204,6 @@ public abstract class di_Binding implements Comparable {
          */
         public Resolver replaceBindingWith( Object mockType )
         {
-            // system.debug('replaceBindingWith method called');
-
             // Late resolve bindings to allow runtime module injection via set and add methods
             loadBindings();
 
@@ -222,8 +220,6 @@ public abstract class di_Binding implements Comparable {
             this.developerName = null;
             this.bindingObject = null;
 
-            // system.debug('replaceBindingWith method finished');
-
             return this;
         }
 
@@ -236,13 +232,7 @@ public abstract class di_Binding implements Comparable {
          */
         private Boolean isBindingMatchByFilteringCriteria( di_Binding bind )
         {
-            // System.debug('isBindingMatchByFilteringCriteria method called');
             Boolean isMatch = false;
-            // system.debug('bind == ' + bind);
-            // system.debug('this.developerName == ' + this.developerName);
-            // system.debug('this.bindingObject == ' + this.bindingObject); 
-            // System.debug('bind.BindingObject == ' + bind.BindingObject);
-            // System.debug('bind.DeveloperName == ' + bind.DeveloperName);
 
             // if both filtering parameters were specified
             if ( String.isNotBlank(this.developerName) && this.bindingObject != null ) 
@@ -274,8 +264,6 @@ public abstract class di_Binding implements Comparable {
                 }
             }
             
-            // system.debug('isMatch == ' + isMatch); 
-
             return isMatch;
         }
 
