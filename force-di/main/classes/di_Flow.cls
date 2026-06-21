@@ -27,12 +27,13 @@
 /**
  * Fluent wrapper around Flow.Interview, to improve API and mocking
  **/
+@SuppressWarnings('PMD.ApexDoc, PMD.ClassNamingConventions')
 public class di_Flow {
 
     private Flow.Interview flow = null;
-    @testVisible
+    @TestVisible
     private Set<String> outputVarsNames;
-    @testVisible
+    @TestVisible
     private Set<String> outputVarsNamesRequired;
 
     public di_Flow(Flow.Interview flow) {

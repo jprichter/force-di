@@ -24,12 +24,13 @@
  *  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 **/
 
+@SuppressWarnings('PMD.ApexDoc, PMD.ClassNamingConventions, PMD.PropertyNamingConventions')
 public with sharing class di_InjectorController {
 
     public ApexPages.StandardController StandardController {get;set;}
 
-    public di_InjectorController(ApexPages.StandardController StandardController) {
-        this.StandardController = StandardController;
+    public di_InjectorController(ApexPages.StandardController standardController) {
+        this.StandardController = standardController;
     }
 
     public di_InjectorController getThis() {

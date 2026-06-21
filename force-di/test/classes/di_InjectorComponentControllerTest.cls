@@ -26,15 +26,16 @@
 /**
  * Modifications:
  *  B Anderson - Updated Unit Tests ( needing >75% overall)
- */ 
+ */
 @IsTest
+@SuppressWarnings('PMD.ApexUnitTestClassShouldHaveRunAs, PMD.ClassNamingConventions')
 private class di_InjectorComponentControllerTest {
 
-    @isTest
+    @IsTest
     static void givenWrongBindingNameValueWhenGetInjectThenThrowException(){
         //given
         di_InjectorComponentController newObj = new di_InjectorComponentController();
-   
+
         try {
             //When
             newObj.getInject();
@@ -44,49 +45,49 @@ private class di_InjectorComponentControllerTest {
         }
     }
 
-    @isTest
+    @IsTest
     static void givenFlowNameWhenGetInjectorFlowProxyInstanceThenMethodCall(){
         di_InjectorComponentController newObj = new di_InjectorComponentController();
         Object result= newObj.getInjectorFlowProxyInstance('HelloWorld', 'Account');
         //Then
-        System.assertEquals(true, result instanceOf Component.di_injectorFlowProxy );
+        System.assertEquals(true, result instanceOf Component.di_injectorFlowProxy, 'givenFlowNameWhenGetInjectorFlowProxyInstanceThenMethodCall: expected result instanceOf Component.di_injectorFlowProxy to equal true (assertion 1)');
 
     }
 
-    @isTest
+    @IsTest
     static void givenApexPageComponentGetInjectorIsValid() {
         // Given
-        final String BINDING_NAME = 'myapexpage_cmp';
+        final String bindingName = 'myapexpage_cmp';
         di_InjectorComponentController newObj = new di_InjectorComponentController();
-        newObj.BindingNameValue=BINDING_NAME;
-     
+        newObj.BindingNameValue=bindingName;
+
         Component.Apex.PageBlock pageBlk = new Component.Apex.PageBlock();
         di_Injector.Org.Bindings.set(new di_Module()
                                      .visualforceComponent()
-                                     .bind(BINDING_NAME)
+                                     .bind(bindingName)
                                      .toObject(pageBlk));
         //When
 
         Object result= newObj.getInject();
         //Then
-        System.assertNotEquals(null, result );
-        System.assertEquals(true,result instanceOf Component.apex.pageblock);
+        System.assertNotEquals(null, result, 'givenApexPageComponentGetInjectorIsValid: expected result to differ from null (assertion 1)');
+        System.assertEquals(true, result instanceOf Component.apex.pageblock, 'givenApexPageComponentGetInjectorIsValid: expected result instanceOf Component.apex.pageblock to equal true (assertion 2)');
 
     }
 
-    @isTest
+    @IsTest
     static void givenLightningComponentGetBindingId() {
         // Given
-        final String BINDING_NAME = 'myapexpage_cmp';
-        final String BINDING_ID = 'myapexpage_id';
+        final String bindingName = 'myapexpage_cmp';
+        final String bindingId = 'myapexpage_id';
         // When
         di_InjectorComponentController newObj = new di_InjectorComponentController();
-        newObj.BindingNameValue=BINDING_NAME;
-        newObj.BindingIdValue=BINDING_ID;
-   
+        newObj.BindingNameValue=bindingName;
+        newObj.BindingIdValue=bindingId;
+
         //Then
-        System.assertEquals( BINDING_ID,newObj.BindingIdValue);
-        System.assertEquals( BINDING_NAME,newObj.BindingNameValue);
+        System.assertEquals(bindingId, newObj.BindingIdValue, 'givenLightningComponentGetBindingId: expected newObj.BindingIdValue to equal bindingId (assertion 1)');
+        System.assertEquals(bindingName, newObj.BindingNameValue, 'givenLightningComponentGetBindingId: expected newObj.BindingNameValue to equal bindingName (assertion 2)');
 
     }
 

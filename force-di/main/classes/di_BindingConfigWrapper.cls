@@ -1,3 +1,4 @@
+@SuppressWarnings('PMD.ApexDoc, PMD.AvoidGlobalModifier, PMD.ClassNamingConventions, PMD.ExcessiveParameterList, PMD.PropertyNamingConventions')
 global with sharing class di_BindingConfigWrapper {
     // Constructor to inject the data through test class.
     global di_BindingConfigWrapper(   String qualifiedAPIName

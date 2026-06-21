@@ -24,6 +24,7 @@
  *  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 **/
 
+@SuppressWarnings('PMD.ApexDoc, PMD.AvoidDeeplyNestedIfStmts, PMD.ClassNamingConventions, PMD.CognitiveComplexity, PMD.CyclomaticComplexity, PMD.NcssCount, PMD.NcssMethodCount, PMD.StdCyclomaticComplexity')
 public with sharing class di_BindingParam {
 
     public static Map<String, Object> parameters { get; set; }
@@ -175,21 +176,9 @@ public with sharing class di_BindingParam {
                     if ( res.dateValue     != null && res.dateValues.isEmpty() )     { res.dateValues.add( res.dateValue ); }
                     if ( res.dateTimeValue != null && res.dateTimeValues.isEmpty() ) { res.dateTimeValues.add( res.dateTimeValue ); }
 
-                } else {
-
-                    System.debug( LoggingLevel.WARN, 'BindingParam.parameters.get("' + req + '") is null' );
-
                 }
-
-            } else {
-
-                System.debug( LoggingLevel.WARN, 'BindingParam.parameters is null' );
-
             }
-
-            System.debug( 'paramName=' + req );
-            System.debug( res );
-
+            // A missing parameters map or absent parameter key intentionally yields an empty Response (tolerant by design, not an error).
             responses.add( res );
 
         }
