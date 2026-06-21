@@ -28,11 +28,12 @@
   * Modifications:
   * --------------
   * B Anderson : Gettting the overall code-coverage > 75%
-  */ 
+  */
 @IsTest
+@SuppressWarnings('PMD.ApexUnitTestClassShouldHaveRunAs, PMD.ClassNamingConventions')
 private class di_ModuleTest {
 
-    @isTest
+    @IsTest
     static void givenBindingInModuleWhenSetTypeThenGetModule(){
 
         // Given
@@ -46,12 +47,12 @@ private class di_ModuleTest {
         };
         module.getBindings().add(bobBinding);
         // Then
-        system.assertEquals(module, module.type(di_Binding.BindingType.Apex.name()));
+        System.assertEquals(module, module.type(di_Binding.BindingType.Apex.name()), 'givenBindingInModuleWhenSetTypeThenGetModule: expected module.type(di_Binding.BindingType.Apex.name()) to equal module (assertion 1)');
         // gt bindings
-        system.assertEquals(bindings, module.getBindings());
+        System.assertEquals(bindings, module.getBindings(), 'givenBindingInModuleWhenSetTypeThenGetModule: expected module.getBindings() to equal bindings (assertion 2)');
     }
 
-    @isTest
+    @IsTest
     static void givenBadBindingTypeThenGetModuleException(){
 
         // Given
@@ -64,10 +65,10 @@ private class di_ModuleTest {
             moduleExceptionThrown=true;
 
         }
-        system.assertEquals(true,moduleExceptionThrown);
+        System.assertEquals(true, moduleExceptionThrown, 'givenBadBindingTypeThenGetModuleException: expected moduleExceptionThrown to equal true (assertion 1)');
     }
 
-    @isTest
+    @IsTest
     static void givenModuleWhenSettingValuesThenGet(){
 
         // Given
@@ -77,13 +78,13 @@ private class di_ModuleTest {
         .data('test')
         .sequence(1)
         .bind(di_BindingTest.Bob.class);
-        di_Module mod= module.to(di_BindingTest.Bob.class);
- 
+        module.to(di_BindingTest.Bob.class);
+
         List<di_Binding> bindings = module.getBindings();
-     
+
         // Then
-        system.assertEquals('test',(String)bindings[0].Data);
-        system.assertEquals('apex',(String)bindings[0].BindingTypeAsString.toLowerCase());
-        system.assertEquals(1,bindings[0].bindingSequence);
+        System.assertEquals('test', (String)bindings[0].Data, 'givenModuleWhenSettingValuesThenGet: expected (String)bindings[0].Data to equal \'test\' (assertion 1)');
+        System.assertEquals('apex', (String)bindings[0].BindingTypeAsString.toLowerCase(), 'givenModuleWhenSettingValuesThenGet: expected (String)bindings[0].BindingTypeAsString.toLowerCase() to equal \'apex\' (assertion 2)');
+        System.assertEquals(1, bindings[0].bindingSequence, 'givenModuleWhenSettingValuesThenGet: expected bindings[0].bindingSequence to equal 1 (assertion 3)');
     }
 }

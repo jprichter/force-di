@@ -24,6 +24,7 @@
  *  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  **/
 
+@SuppressWarnings('PMD.ApexDoc, PMD.ClassNamingConventions, PMD.PropertyNamingConventions')
 public with sharing class di_InjectorComponentController {
 
     public String BindingNameValue {set; get;}
@@ -52,7 +53,7 @@ public with sharing class di_InjectorComponentController {
     // To avoid "Operation cast is not allowed on type" error, then
     // masking the component behind a generic Object return type.
     // For some odd reason, this compiles and works.
-    @testVisible
+    @TestVisible
     private Object getInjectorFlowProxyInstance(String flowName, Object params) {
         return new Component.di_injectorFlowProxy(
             flowName = flowName,

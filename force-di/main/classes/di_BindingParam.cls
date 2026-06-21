@@ -24,6 +24,7 @@
  *  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 **/
 
+@SuppressWarnings('PMD.ApexDoc, PMD.AvoidDeeplyNestedIfStmts, PMD.ClassNamingConventions, PMD.CognitiveComplexity, PMD.CyclomaticComplexity, PMD.NcssCount, PMD.NcssMethodCount, PMD.StdCyclomaticComplexity')
 public with sharing class di_BindingParam {
 
     public static Map<String, Object> parameters { get; set; }

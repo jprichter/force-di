@@ -1,7 +1,8 @@
-@isTest
+@IsTest
+@SuppressWarnings('PMD.ApexUnitTestClassShouldHaveRunAs, PMD.ClassNamingConventions')
 private with sharing class di_InjectorCMPFlowProxyControllerTest {
 
-    @isTest
+    @IsTest
     private static void givenValueWhenGetInjectThenThrowException(){
 
         di_InjectorComponentFlowProxyController newObj = new di_InjectorComponentFlowProxyController();
