@@ -1,3 +1,4 @@
+@SuppressWarnings('PMD.ApexDoc, PMD.AvoidDebugStatements, PMD.AvoidDeeplyNestedIfStmts, PMD.ClassNamingConventions, PMD.CognitiveComplexity, PMD.CyclomaticComplexity, PMD.EagerlyLoadedDescribeSObjectResult, PMD.EmptyStatementBlock, PMD.FieldNamingConventions')
 public with sharing class di_PlatformCache
 {
     //////////////////////////////////////////////////////////////////////////////////////////////

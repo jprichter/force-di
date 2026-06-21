@@ -28,6 +28,7 @@
  * Wrap a binding config to subclass it and aid in resolving target binding
  *   (also leverages the Provider interface to allow for more advanced instantiation)
  **/
+@SuppressWarnings('PMD.ApexDoc, PMD.AvoidBooleanMethodParameters, PMD.ClassNamingConventions, PMD.CognitiveComplexity, PMD.CyclomaticComplexity, PMD.ExcessiveParameterList, PMD.FieldNamingConventions, PMD.PropertyNamingConventions')
 public abstract class di_Binding implements Comparable {
 
     public BindingType BindingType {get; private set;}

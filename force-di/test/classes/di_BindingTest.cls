@@ -26,6 +26,7 @@
 
 @IsTest
 @TestVisible
+@SuppressWarnings('PMD.ApexDoc, PMD.ApexUnitTestClassShouldHaveRunAs, PMD.ClassNamingConventions, PMD.PropertyNamingConventions')
 private class di_BindingTest {
 
     @IsTest

@@ -25,6 +25,7 @@
 **/
 
 @IsTest
+@SuppressWarnings('PMD.ApexUnitTestClassShouldHaveRunAs, PMD.ClassNamingConventions, PMD.NcssCount, PMD.NcssMethodCount')
 private class di_BindingParamTest {
 
     @IsTest

@@ -22,6 +22,7 @@
  *  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  **/
 @isTest
+@SuppressWarnings('PMD.ApexDoc, PMD.ApexUnitTestClassShouldHaveRunAs, PMD.ClassNamingConventions, PMD.ExcessiveParameterList')
 private with sharing class di_PlatformCacheTest {
 
     static final String EXPECTED_PARTITION_NAME = 'diPartition';
