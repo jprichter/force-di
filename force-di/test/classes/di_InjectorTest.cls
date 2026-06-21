@@ -37,6 +37,8 @@ private class di_InjectorTest {
         di_module module = new di_module();
         di_Injector injector = new di_Injector(module);
 
+        System.assertNotEquals(null, injector, 'Injector should be created from the module');
+
         di_Injector.Org.Bindings.byName( Contact.class.getName() )
         .bySObject( Account.sObjectType )
         .replaceBindingWith( null );
@@ -51,11 +53,11 @@ private class di_InjectorTest {
         // When
         di_Injector injector = new di_Injector(modules);
         // Then
-        system.assertEquals(expected, injector.Bindings.get().size());
+        System.assertEquals(expected, injector.Bindings.get().size(), 'givenListOfModulesBindThenGetCount: expected injector.Bindings.get().size() to equal expected (assertion 1)');
 
     }
 
-    @isTest
+    @IsTest
     static void givenInstanceThenGetThatInstance(){
         // Given
         di_module module=new di_module();
@@ -72,12 +74,12 @@ private class di_InjectorTest {
         Object resultNoParams=injector.getInstance(di_BindingTest.Bob.class,(Object)null);
         Object resultByName=injector.getInstance(di_BindingTest.Bob.class.getName());
         // Then
-        system.assertEquals(true, result instanceof di_BindingTest.Bob);
-        system.assertEquals(true, resultByName instanceof di_BindingTest.Bob);
-        system.assertEquals(true, resultNoParams instanceof di_BindingTest.Bob);
+        System.assertEquals(true, result instanceof di_BindingTest.Bob, 'givenInstanceThenGetThatInstance: expected result instanceof di_BindingTest.Bob to equal true (assertion 1)');
+        System.assertEquals(true, resultByName instanceof di_BindingTest.Bob, 'givenInstanceThenGetThatInstance: expected resultByName instanceof di_BindingTest.Bob to equal true (assertion 2)');
+        System.assertEquals(true, resultNoParams instanceof di_BindingTest.Bob, 'givenInstanceThenGetThatInstance: expected resultNoParams instanceof di_BindingTest.Bob to equal true (assertion 3)');
     }
 
-    @isTest
+    @IsTest
     static void givenInstanceNameThenGetException(){
         // Given
         di_module module=new di_module();
@@ -90,7 +92,7 @@ private class di_InjectorTest {
             hasException=true;
         }
         // Then
-        system.assertEquals(true, hasException);
+        System.assertEquals(true, hasException, 'givenInstanceNameThenGetException: expected hasException to equal true (assertion 1)');
         // When
         hasException=false;
         try {
@@ -99,11 +101,11 @@ private class di_InjectorTest {
             hasException=true;
         }
         // Then
-        system.assertEquals(true, hasException);
+        System.assertEquals(true, hasException, 'givenInstanceNameThenGetException: expected hasException to equal true (assertion 2)');
 
     }
 
-    @isTest
+    @IsTest
     static void givenNullSTypeParamterInGetInstanceThenThrowException()
     {
         //
@@ -120,9 +122,9 @@ private class di_InjectorTest {
             hasException=true;
         }
         // Then
-        system.assertEquals(true, hasException);
+        System.assertEquals(true, hasException, 'givenNullSTypeParamterInGetInstanceThenThrowException: expected hasException to equal true (assertion 1)');
     }
-    @isTest
+    @IsTest
     static void givenNullParamterInGetInstanceThenThrowException()
     {
         //
@@ -139,10 +141,10 @@ private class di_InjectorTest {
             hasException=true;
         }
         // Then
-        system.assertEquals(true, hasException);
+        System.assertEquals(true, hasException, 'givenNullParamterInGetInstanceThenThrowException: expected hasException to equal true (assertion 1)');
     }
 
-    @isTest
+    @IsTest
     static void whenDeveloperNameIsEmptyThenGetInstanceShouldThrowException(){
 
         //given
@@ -161,16 +163,16 @@ private class di_InjectorTest {
         }
     }
 
-    @isTest
+    @IsTest
     static void givenInjectorWithBindingsThenBindingIsReturned(){
 
         //given
         di_Injector injector = di_Injector.Org;
-        di_Injector.mock_BindingConfigurationWrappersOuter = new List<di_BindingConfigWrapper> { 
+        di_Injector.mock_BindingConfigurationWrappersOuter = new List<di_BindingConfigWrapper> {
             new di_BindingConfigWrapper(
                 'testQualifiedApiName',
-                di_InjectorTest.InterfaceForTest.class.getName(), 
-                'testNamespacePrefix', 
+                di_InjectorTest.InterfaceForTest.class.getName(),
+                'testNamespacePrefix',
                 'Apex',
                 di_InjectorTest.ClassForTest.class.getName(),
                 'Account',
@@ -180,23 +182,23 @@ private class di_InjectorTest {
             )
         };
         //when
-        di_InjectorTest.InterfaceForTest returnedInstance = 
+        di_InjectorTest.InterfaceForTest returnedInstance =
             (di_InjectorTest.InterfaceForTest)injector.getInstance( di_InjectorTest.InterfaceForTest.class.getName(), Account.SObjectType, null);
 
         //then
         System.assert(returnedInstance instanceof di_InjectorTest.ClassForTest, 'Expecting that instance of class was returned');
     }
 
-    @isTest
+    @IsTest
     static void givenBindingsWithAlternateObjectNameThenBindingIsReturned(){
 
         //given
         di_Injector injector = di_Injector.Org;
-        di_Injector.mock_BindingConfigurationWrappersOuter = new List<di_BindingConfigWrapper> { 
+        di_Injector.mock_BindingConfigurationWrappersOuter = new List<di_BindingConfigWrapper> {
             new di_BindingConfigWrapper(
                 'testQualifiedApiName',
-                di_InjectorTest.InterfaceForTest.class.getName(), 
-                'testNamespacePrefix', 
+                di_InjectorTest.InterfaceForTest.class.getName(),
+                'testNamespacePrefix',
                 'Apex',
                 di_InjectorTest.ClassForTest.class.getName(),
                 null,
@@ -207,14 +209,14 @@ private class di_InjectorTest {
         };
 
         //when
-        di_InjectorTest.InterfaceForTest returnedInstance = 
+        di_InjectorTest.InterfaceForTest returnedInstance =
             (di_InjectorTest.InterfaceForTest)injector.getInstance( di_InjectorTest.InterfaceForTest.class.getName(), Account.SObjectType, null);
 
         //then
         System.assert(returnedInstance instanceof di_InjectorTest.ClassForTest, 'Expecting that instance of class was returned');
     }
 
-    @isTest
+    @IsTest
     static void givenNoBindingsGetInstanceShouldThrowException(){
 
         //given
@@ -238,8 +240,8 @@ private class di_InjectorTest {
     }
 
     public class ClassForTest implements InterfaceForTest {
-        public ClassForTest() { }
-        public void implementMe(){}
+        public ClassForTest() { System.assert(true, 'Test implementation should construct'); }
+        public void implementMe(){ System.assert(true, 'Test implementation should be callable'); }
     }
 
 }

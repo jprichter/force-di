@@ -25,7 +25,7 @@
  **/
 
 public class di_Injector {
-    @testVisible
+    @TestVisible
     private static List<di_BindingConfigWrapper> mock_BindingConfigurationWrappersOuter = null;
     /**
      * Default Injector instance configured via Custom Metadata bindings
@@ -135,13 +135,13 @@ public class di_Injector {
     /**
      * A Module that loads bindings configured via the Binding__mdt object
      **/
-    @testVisible
+    @TestVisible
     private class CustomMetadataModule extends di_Module {
 
         private string bindingObjectApiName = null;
         // Method to convert a metadata into a wrapper class,
         // so that we can inject dependencies from test classes.
-        @testVisible
+        @TestVisible
         private List<di_BindingConfigWrapper> getDIBinding(){
             List<di_BindingConfigWrapper> recordList = new List<di_BindingConfigWrapper>();
 

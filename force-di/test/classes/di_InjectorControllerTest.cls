@@ -26,11 +26,11 @@
 
 @IsTest
 private class di_InjectorControllerTest {
-    @isTest
+    @IsTest
     private static void givenStandardControllerWhenObjectCreatedThenConstructorCalled(){
-        ApexPages.StandardController StandardController;
+        ApexPages.StandardController standardController;
         String bindingName = 'flow_AccountRecord_VF';
-        di_InjectorController newObj = new di_InjectorController(StandardController);
+        di_InjectorController newObj = new di_InjectorController(standardController);
         newObj.getThis();
         try{
             di_InjectorController.getBinding(bindingName);

@@ -25,11 +25,11 @@
  * Modifications:
  * =============
  *  B Anderson : Gettting the overall code-coverage > 75%
- */ 
-@isTest
+ */
+@IsTest
 private with sharing class di_BindingConfigWrapperTest {
 
-    @isTest
+    @IsTest
     static void givenBindingWrapperThenExtractAndValidate(){
         // Given
         di_BindingConfigWrapper wrapper = new di_BindingConfigWrapper(
@@ -44,18 +44,18 @@ private with sharing class di_BindingConfigWrapperTest {
             , 10.10
             );
         // Then
-        system.assertEquals('QualifiedAPIName', wrapper.QualifiedAPIName);
-        system.assertEquals('DeveloperName',  wrapper.DeveloperName);
-        system.assertEquals('NamespacePrefix', wrapper.NamespacePrefix);
-        system.assertEquals('Type', wrapper.Type);
-        system.assertEquals('To', wrapper.To);
-        system.assertEquals('BindingObject', wrapper.BindingObject);
-        system.assertEquals('BindingObjectQualifiedApiName', wrapper.BindingObjectQualifiedApiName);
-        system.assertEquals('BindingObjectAlternate', wrapper.BindingObjectAlternate);
-        system.assertEquals(10.10, wrapper.BindingSequence);
+        System.assertEquals('QualifiedAPIName', wrapper.QualifiedAPIName, 'givenBindingWrapperThenExtractAndValidate: expected wrapper.QualifiedAPIName to equal \'QualifiedAPIName\' (assertion 1)');
+        System.assertEquals('DeveloperName', wrapper.DeveloperName, 'givenBindingWrapperThenExtractAndValidate: expected wrapper.DeveloperName to equal \'DeveloperName\' (assertion 2)');
+        System.assertEquals('NamespacePrefix', wrapper.NamespacePrefix, 'givenBindingWrapperThenExtractAndValidate: expected wrapper.NamespacePrefix to equal \'NamespacePrefix\' (assertion 3)');
+        System.assertEquals('Type', wrapper.Type, 'givenBindingWrapperThenExtractAndValidate: expected wrapper.Type to equal \'Type\' (assertion 4)');
+        System.assertEquals('To', wrapper.To, 'givenBindingWrapperThenExtractAndValidate: expected wrapper.To to equal \'To\' (assertion 5)');
+        System.assertEquals('BindingObject', wrapper.BindingObject, 'givenBindingWrapperThenExtractAndValidate: expected wrapper.BindingObject to equal \'BindingObject\' (assertion 6)');
+        System.assertEquals('BindingObjectQualifiedApiName', wrapper.BindingObjectQualifiedApiName, 'givenBindingWrapperThenExtractAndValidate: expected wrapper.BindingObjectQualifiedApiName to equal \'BindingObjectQualifiedApiName\' (assertion 7)');
+        System.assertEquals('BindingObjectAlternate', wrapper.BindingObjectAlternate, 'givenBindingWrapperThenExtractAndValidate: expected wrapper.BindingObjectAlternate to equal \'BindingObjectAlternate\' (assertion 8)');
+        System.assertEquals(10.10, wrapper.BindingSequence, 'givenBindingWrapperThenExtractAndValidate: expected wrapper.BindingSequence to equal 10.10 (assertion 9)');
     }
 
-    @isTest
+    @IsTest
     static void givenBindingWrapperWithMDTThenExtractAndValidate(){
         // Given
         di_Binding__mdt bindingConfig = new di_Binding__mdt();
@@ -69,17 +69,17 @@ private with sharing class di_BindingConfigWrapperTest {
         bindingConfig.BindingSequence__c=10.10;
         di_BindingConfigWrapper wrapper = new di_BindingConfigWrapper(bindingConfig);
         // Then
-        system.assertEquals('QualifiedAPIName', wrapper.QualifiedAPIName);
-        system.assertEquals('DeveloperName',  wrapper.DeveloperName);
-        system.assertEquals('NamespacePrefix', wrapper.NamespacePrefix);
-        system.assertEquals('Type', wrapper.Type);
-        system.assertEquals('To', wrapper.To);
-        system.assertEquals('BindingObject', wrapper.BindingObject);
-        system.assertEquals('BindingObjectAlternate', wrapper.BindingObjectAlternate);
-        system.assertEquals(10.10, wrapper.BindingSequence);
+        System.assertEquals('QualifiedAPIName', wrapper.QualifiedAPIName, 'givenBindingWrapperWithMDTThenExtractAndValidate: expected wrapper.QualifiedAPIName to equal \'QualifiedAPIName\' (assertion 1)');
+        System.assertEquals('DeveloperName', wrapper.DeveloperName, 'givenBindingWrapperWithMDTThenExtractAndValidate: expected wrapper.DeveloperName to equal \'DeveloperName\' (assertion 2)');
+        System.assertEquals('NamespacePrefix', wrapper.NamespacePrefix, 'givenBindingWrapperWithMDTThenExtractAndValidate: expected wrapper.NamespacePrefix to equal \'NamespacePrefix\' (assertion 3)');
+        System.assertEquals('Type', wrapper.Type, 'givenBindingWrapperWithMDTThenExtractAndValidate: expected wrapper.Type to equal \'Type\' (assertion 4)');
+        System.assertEquals('To', wrapper.To, 'givenBindingWrapperWithMDTThenExtractAndValidate: expected wrapper.To to equal \'To\' (assertion 5)');
+        System.assertEquals('BindingObject', wrapper.BindingObject, 'givenBindingWrapperWithMDTThenExtractAndValidate: expected wrapper.BindingObject to equal \'BindingObject\' (assertion 6)');
+        System.assertEquals('BindingObjectAlternate', wrapper.BindingObjectAlternate, 'givenBindingWrapperWithMDTThenExtractAndValidate: expected wrapper.BindingObjectAlternate to equal \'BindingObjectAlternate\' (assertion 7)');
+        System.assertEquals(10.10, wrapper.BindingSequence, 'givenBindingWrapperWithMDTThenExtractAndValidate: expected wrapper.BindingSequence to equal 10.10 (assertion 8)');
     }
 
-    @isTest
+    @IsTest
     static void givenBindingWrapperWithBindingNameExpectDeveloperNameEqualsBindingName(){
         // Given
         di_Binding__mdt bindingConfig = new di_Binding__mdt();
@@ -97,13 +97,13 @@ private with sharing class di_BindingConfigWrapperTest {
         di_BindingConfigWrapper wrapper = new di_BindingConfigWrapper(bindingConfig);
 
         // Then
-        system.assertEquals('QualifiedAPIName', wrapper.QualifiedAPIName, 'Expecting specific value of wrapper QualifiedAPIName');
-        system.assertEquals('BindingName',  wrapper.DeveloperName, 'Expecting Developer name equals Binding Name');
-        system.assertEquals('NamespacePrefix', wrapper.NamespacePrefix, 'Expecting specific value of wrapper NamespacePrefix');
-        system.assertEquals('Type', wrapper.Type, 'Expecting specific value of wrapper Type');
-        system.assertEquals('To', wrapper.To, 'Expecting specific value of wrapper To');
-        system.assertEquals('BindingObject', wrapper.BindingObject, 'Expecting specific value of wrapper BindingObject');
-        system.assertEquals('BindingObjectAlternate', wrapper.BindingObjectAlternate, 'Expecting specific value of wrapper BindingObjectAlternate');
-        system.assertEquals(10.10, wrapper.BindingSequence, 'Expecting specific value of wrapper BindingSequence');
+        System.assertEquals('QualifiedAPIName', wrapper.QualifiedAPIName, 'Expecting specific value of wrapper QualifiedAPIName');
+        System.assertEquals('BindingName',  wrapper.DeveloperName, 'Expecting Developer name equals Binding Name');
+        System.assertEquals('NamespacePrefix', wrapper.NamespacePrefix, 'Expecting specific value of wrapper NamespacePrefix');
+        System.assertEquals('Type', wrapper.Type, 'Expecting specific value of wrapper Type');
+        System.assertEquals('To', wrapper.To, 'Expecting specific value of wrapper To');
+        System.assertEquals('BindingObject', wrapper.BindingObject, 'Expecting specific value of wrapper BindingObject');
+        System.assertEquals('BindingObjectAlternate', wrapper.BindingObjectAlternate, 'Expecting specific value of wrapper BindingObjectAlternate');
+        System.assertEquals(10.10, wrapper.BindingSequence, 'Expecting specific value of wrapper BindingSequence');
     }
 }

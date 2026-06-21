@@ -30,6 +30,16 @@
  **/
 public abstract class di_Binding implements Comparable {
 
+    // Maps binding type to the applicable impl
+    private static final Map<BindingType, Type> BINDING_IMPLS_BY_TYPE =
+        new Map<BindingType, Type> {
+            BindingType.Apex => ApexBinding.class,
+            BindingType.LightningComponent => LightningComponentBinding.class,
+            BindingType.VisualforceComponent => VisualForceComponentBinding.class,
+            BindingType.Flow => FlowBinding.class,
+            BindingType.Module => ApexBinding.class
+        };
+
     public BindingType BindingType {get; private set;}
 
     @AuraEnabled
@@ -102,9 +112,9 @@ public abstract class di_Binding implements Comparable {
      * Defaults to DeveloperName or binding object and sequence if specified
      **/
     public override String toString() {
-        String hashValue = 
-            (BindingObject != null) ? 
-            BindingObject.getDescribe().getName() : 
+        String hashValue =
+            (BindingObject != null) ?
+            BindingObject.getDescribe().getName() :
             DeveloperName;
         if(BindingSequence != null) {
             hashValue += '#' + String.valueOf(BindingSequence).leftPad(4,'0');
@@ -128,11 +138,11 @@ public abstract class di_Binding implements Comparable {
         private String developerName;
         private SObjectType bindingObject;
         private boolean bindingsAreRequired = true;
-        
+
         // Modules used by the Resolver to discover bindings
         private List<di_Module> modules = null;
         // Discovered bindings via the modules supplied to this resolver
-// TODO: Consider changing this from a list<di_Binding> to a map<developerName, map<BindingObject, List<di_Binding>> 
+// TODO: Consider changing this from a list<di_Binding> to a map<developerName, map<BindingObject, List<di_Binding>>
         private List<di_Binding> bindings = null;
 
         /**
@@ -197,7 +207,7 @@ public abstract class di_Binding implements Comparable {
 
         /**
          * Replaces an existing binding for test mocking purposes.  This method is used in conjunction with the filtering
-         * param methods of the di_Binding.Resolver class like "byName(String)" and "bySObject(SObjectType)". 
+         * param methods of the di_Binding.Resolver class like "byName(String)" and "bySObject(SObjectType)".
          *
          *  @param mockType - this is the Apex class that replaces the binding that is currently in default list of bindings
          *  @return the current di_Binding.Resolver instance
@@ -208,7 +218,7 @@ public abstract class di_Binding implements Comparable {
             loadBindings();
 
             // find existing binding's position in the list.
-            for (Integer currentBindingsIndex = 0; currentBindingsIndex < this.bindings.size(); currentBindingsIndex++) 
+            for (Integer currentBindingsIndex = 0; currentBindingsIndex < this.bindings.size(); currentBindingsIndex++)
             {
                 if ( isBindingMatchByFilteringCriteria( this.bindings[currentBindingsIndex] ) )
                 {
@@ -235,7 +245,7 @@ public abstract class di_Binding implements Comparable {
             Boolean isMatch = false;
 
             // if both filtering parameters were specified
-            if ( String.isNotBlank(this.developerName) && this.bindingObject != null ) 
+            if ( String.isNotBlank(this.developerName) && this.bindingObject != null )
             {
                 // then require both match for the binding to be included.
                 if ( ( this.developerName.equalsIgnoreCase( bind.DeveloperName )
@@ -254,26 +264,26 @@ public abstract class di_Binding implements Comparable {
                         // or same check for the reference without a namespace prefix
                         || this.developerName.equalsIgnoreCase( di_NamespaceClass.CURRENTNAMESPACE + '.' + bind.DeveloperName )
                         )
-                    ) 
+                    )
                 {
                     isMatch = true;
-                } 
-                else if (this.bindingObject != null && bind.BindingObject == this.bindingObject) 
+                }
+                else if (this.bindingObject != null && bind.BindingObject == this.bindingObject)
                 {
                     isMatch = true;
                 }
             }
-            
+
             return isMatch;
         }
 
         private void loadBindings()
         {
-            if ( this.bindings == null ) 
+            if ( this.bindings == null )
             {
                 // Ask each module to configure and aggregate the resulting bindings
                 this.bindings = new List<di_Binding>();
-                for (di_Module module : modules) 
+                for (di_Module module : modules)
                 {
                     module.configure();
                     for(di_Binding bind : module.getBindings()) {
@@ -293,11 +303,11 @@ public abstract class di_Binding implements Comparable {
          * Returns a filtered and sorted list of known bindings
          * Priority is given to filtering by DeveloperName if specified
          **/
-        public List<di_Binding> get() 
+        public List<di_Binding> get()
         {
             list<di_Binding> matchedBindings = di_PlatformCache.getInstance().retrieveBindings(this.developerName, this.bindingObject);
-            
-            if ( ( di_PlatformCache.isStoringBindingInPlatformCache() && bindingsAreRequired && matchedBindings.isEmpty() ) 
+
+            if ( ( di_PlatformCache.isStoringBindingInPlatformCache() && bindingsAreRequired && matchedBindings.isEmpty() )
                 || ! di_PlatformCache.isStoringBindingInPlatformCache()
                 )
             {
@@ -306,7 +316,7 @@ public abstract class di_Binding implements Comparable {
 
                 // Filter bindings returned by preconfigured criteria
                 // List<di_Binding> matchedBindings = new List<di_Binding>();
-                for (di_Binding bind : bindings) 
+                for (di_Binding bind : bindings)
                 {
                     if ( isBindingMatchByFilteringCriteria(bind) )
                     {
@@ -318,10 +328,10 @@ public abstract class di_Binding implements Comparable {
             this.developerName = null;
             this.bindingObject = null;
             matchedBindings.sort();
-            
+
             // In case the default behavior was momentarily overridden, return the Resolver back to default behavior for next call.
             this.bindingsAreRequired = true;
-            
+
             return matchedBindings;
         }
     }
@@ -342,7 +352,7 @@ public abstract class di_Binding implements Comparable {
             SObjectType bindingObject,
             Integer bindingSequence,
             Object to,
-            Object bindingData) 
+            Object bindingData)
     {
         // Return an applicable Binding subclass for the given binding type
         Type implType = BINDING_IMPLS_BY_TYPE.get(bindType);
@@ -360,30 +370,20 @@ public abstract class di_Binding implements Comparable {
         throw new BindingException('Binding type ' + bindType + ' has no implementation.');
     }
 
-    // Maps binding type to the applicable impl
-    private static final Map<BindingType, Type> BINDING_IMPLS_BY_TYPE =
-        new Map<BindingType, Type> {
-            BindingType.Apex => ApexBinding.class,
-            BindingType.LightningComponent => LightningComponentBinding.class,
-            BindingType.VisualforceComponent => VisualForceComponentBinding.class,
-            BindingType.Flow => FlowBinding.class,
-            BindingType.Module => ApexBinding.class
-        };
-
     /**
      * Bindings to Apex classes (optionally via Provider interface)
      **/
-    private class ApexBinding extends di_Binding 
+    private class ApexBinding extends di_Binding
     {
-        public override Object newInstance(Object params) 
+        public override Object newInstance(Object params)
         {
             // Type binding?
-            if ( To instanceof String ) 
+            if ( To instanceof String )
             {
                 // Leverage namespace if the Binding has one
                 String className = (String) To;
                 Type toType = NameSpacePrefix == null ? Type.forName(className) : Type.forName(NamespacePrefix, className);
-                if ( toType == null ) 
+                if ( toType == null )
                 {
                     throw new BindingException('Apex binding ' + DeveloperName + ' implementation ' + To + ' does not exist');
                 }
@@ -393,8 +393,8 @@ public abstract class di_Binding implements Comparable {
                 if ( IsProvider )
                 {
                     return ((Provider) toObject).newInstance(params);
-                } 
-                else if ( params != null ) 
+                }
+                else if ( params != null )
                 {
                     // Params supplied but the binding does not reference a Provider?
                     throw new BindingException('Apex binding ' + DeveloperName + ' implementation ' + className + ' does not implement the Provider interface.');
@@ -409,12 +409,12 @@ public abstract class di_Binding implements Comparable {
     /**
      * Bindings to VF Components via Provider interface (required)
      **/
-    private class VisualForceComponentBinding extends di_Binding 
+    private class VisualForceComponentBinding extends di_Binding
     {
-        public  override Object newInstance(Object params) 
+        public  override Object newInstance(Object params)
         {
             // Type binding?
-            if ( To instanceof String ) 
+            if ( To instanceof String )
             {
                 // Visualforce Components references must be made via an Apex class implementing the Provider interface
                 String className = (String) To;
@@ -440,9 +440,9 @@ public abstract class di_Binding implements Comparable {
     /**
      * Bindings to Lightning Components (Provider interface not currently supported)
      **/
-    private class LightningComponentBinding extends di_Binding 
+    private class LightningComponentBinding extends di_Binding
     {
-        public override Object newInstance(Object params) 
+        public override Object newInstance(Object params)
         {
             // Lightning Component bindings are resolve by the Lightning 'inject' Component included in this library
             return To;
@@ -452,12 +452,12 @@ public abstract class di_Binding implements Comparable {
     /**
      * Bindings to Flows (Provider interface not currently supported)
      **/
-    private class FlowBinding extends di_Binding 
+    private class FlowBinding extends di_Binding
     {
-        public  override Object newInstance(Object params) 
+        public  override Object newInstance(Object params)
         {
             // Flow name binding?
-            if ( To instanceof String ) 
+            if ( To instanceof String )
             {
                 String flowName = (String) To;
                 if ( params instanceof Map<String, Object> )

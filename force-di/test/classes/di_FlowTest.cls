@@ -1,6 +1,6 @@
-@isTest
+@IsTest
 private with sharing class di_FlowTest {
-    @isTest
+    @IsTest
     public static void givenNullInputWhenObjectCreatedThenSetInitialized(){
         //Given
         Flow.Interview flow = null;
@@ -11,7 +11,7 @@ private with sharing class di_FlowTest {
         System.assertEquals(0, diObj.outputVarsNamesRequired.size(), 'Set is not initialized');
     }
 
-    @isTest
+    @IsTest
     public static void givenStringValueWhenOutputThenStringAddedToSet(){
         //Given
         Flow.Interview flow = null;
@@ -23,7 +23,7 @@ private with sharing class di_FlowTest {
         System.assertEquals(1, diObj.outputVarsNames.size(), 'value not inserted in Set');
     }
 
-    @isTest
+    @IsTest
     public static void givenVariableNameWhenRequiredThenValueAddedToSet(){
         //Given
         Flow.Interview flow = null;
@@ -36,10 +36,10 @@ private with sharing class di_FlowTest {
         System.assertEquals(1, diObj.outputVarsNamesRequired.size(), 'value not inserted in Set');
     }
 
-    /** 
-     * Removed until further mocking support added to di_Flow 
+    /**
+     * Removed until further mocking support added to di_Flow
      *  (see https://github.com/apex-enterprise-patterns/flowextensions for ideas)
-    @isTest
+    @IsTest
     public static void givenFlowNameWhenReturningThenExceptionThrown(){
         //Given
         String flowName='HelloWorld';
