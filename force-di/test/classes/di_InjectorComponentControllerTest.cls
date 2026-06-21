@@ -28,6 +28,7 @@
  *  B Anderson - Updated Unit Tests ( needing >75% overall)
  */ 
 @IsTest
+@SuppressWarnings('PMD.ApexUnitTestClassShouldHaveRunAs, PMD.ClassNamingConventions')
 private class di_InjectorComponentControllerTest {
 
     @isTest

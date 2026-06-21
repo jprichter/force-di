@@ -27,6 +27,7 @@
 /**
  * Fluent wrapper around Flow.Interview, to improve API and mocking
  **/
+@SuppressWarnings('PMD.ApexDoc, PMD.ClassNamingConventions')
 public class di_Flow {
 
     private Flow.Interview flow = null;

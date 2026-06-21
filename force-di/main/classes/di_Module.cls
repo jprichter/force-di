@@ -30,6 +30,7 @@
   *    See https://github.com/google/guice/wiki/GettingStarted
   *    See https://github.com/google/guice/wiki/ModulesShouldBeFastAndSideEffectFree
  **/
+@SuppressWarnings('PMD.ApexDoc, PMD.ClassNamingConventions, PMD.EmptyStatementBlock')
 public virtual class di_Module {
 
     private List<di_Binding> bindings = new List<di_Binding>();

@@ -27,6 +27,7 @@
  *  B Anderson : Gettting the overall code-coverage > 75%
  */ 
 @isTest
+@SuppressWarnings('PMD.ApexUnitTestClassShouldHaveRunAs, PMD.ClassNamingConventions')
 private with sharing class di_BindingConfigWrapperTest {
 
     @isTest

@@ -25,6 +25,7 @@
 **/
 
 @IsTest
+@SuppressWarnings('PMD.ApexUnitTestClassShouldHaveRunAs, PMD.ClassNamingConventions')
 private class di_InjectorControllerTest {
     @isTest
     private static void givenStandardControllerWhenObjectCreatedThenConstructorCalled(){

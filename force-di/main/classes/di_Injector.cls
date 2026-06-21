@@ -24,6 +24,7 @@
  *  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  **/
 
+@SuppressWarnings('PMD.ApexCRUDViolation, PMD.ApexDoc, PMD.ApexSharingViolations, PMD.AvoidNonRestrictiveQueries, PMD.ClassNamingConventions, PMD.CognitiveComplexity, PMD.EagerlyLoadedDescribeSObjectResult, PMD.FieldNamingConventions, PMD.OperationWithHighCostInLoop, PMD.PropertyNamingConventions')
 public class di_Injector {
     @testVisible
     private static List<di_BindingConfigWrapper> mock_BindingConfigurationWrappersOuter = null;

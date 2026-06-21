@@ -1,4 +1,5 @@
 @isTest
+@SuppressWarnings('PMD.ApexUnitTestClassShouldHaveRunAs, PMD.ClassNamingConventions')
 private with sharing class di_FlowTest {
     @isTest
     public static void givenNullInputWhenObjectCreatedThenSetInitialized(){

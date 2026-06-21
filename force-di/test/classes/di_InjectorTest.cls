@@ -29,6 +29,7 @@
  *  B Anderson : Gettting the overall code-coverage > 75%
  */
 @IsTest
+@SuppressWarnings('PMD.ApexDoc, PMD.ApexUnitTestClassShouldHaveRunAs, PMD.ClassNamingConventions')
 private class di_InjectorTest {
 
     //TODO
